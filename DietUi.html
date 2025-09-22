@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diet Management - Gampaha General Hospital</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header Styles */
+        .hospital-header {
+            background-color: #90EE90;
+            padding: 1rem 0;
+            border-bottom: 3px solid #32CD32;
+        }
+        
+        .hospital-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2d5016;
+        }
+        
+        .hospital-subtitle {
+            font-size: 0.9rem;
+            color: #2d5016;
+            margin-top: 0.25rem;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem 0;
+        }
+        
+        .diet-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .page-title {
+            color: #2d5016;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #90EE90;
+        }
+        
+        .form-label {
+            color: #2d5016;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control, .form-select {
+            border: 1px solid #90EE90;
+            border-radius: 4px;
+            padding: 0.75rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #32CD32;
+            box-shadow: 0 0 0 0.2rem rgba(144, 238, 144, 0.25);
+        }
+        
+        .btn-back {
+            background-color: #6c757d;
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        
+        .btn-back:hover {
+            background-color: #5a6268;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .btn-save {
+            background-color: #32CD32;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 12px 30px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-save:hover {
+            background-color: #228B22;
+        }
+        
+        /* Footer Styles */
+        .hospital-footer {
+            background-color: #2d5016;
+            color: white;
+            padding: 1.5rem 0;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            text-align: center;
+        }
+        
+        .footer-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-info {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .required-field {
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="hospital-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <div class="hospital-logo">Gampaha General Hospital</div>
+                    <div class="hospital-subtitle">Healthcare Management System</div>
+                </div>
+                <div class="col-md-4 text-end">
+                    <small class="text-muted">Diet Management Module</small>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-md-10">
+                    <div class="diet-container">
+                        <!-- Back Button -->
+                        <a href="#" class="btn btn-back" onclick="history.back()">
+                            ← Back
+                        </a>
+                        
+                        <h2 class="page-title">Diet Management</h2>
+                        
+                        <form id="dietForm">
+                            <!-- Diet Name Input -->
+                            <div class="mb-4">
+                                <label for="dietName" class="form-label">
+                                    Diet Name <span class="required-field">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="dietName" 
+                                       placeholder="Enter diet name (e.g., Diabetic Diet, Low Sodium Diet)" required>
+                            </div>
+                            
+                            <!-- Description Selection -->
+                            <div class="mb-4">
+                                <label for="dietDescription" class="form-label">
+                                    Diet Description <span class="required-field">*</span>
+                                </label>
+                                <select class="form-select" id="dietDescription" required>
+                                    <option value="" disabled selected>Select a diet type</option>
+                                    <option value="general">General Diet - Regular hospital meals</option>
+                                    <option value="diabetic">Diabetic Diet - Blood sugar management</option>
+                                    <option value="cardiac">Cardiac Diet - Heart-healthy, low sodium</option>
+                                    <option value="renal">Renal Diet - Kidney-friendly nutrition</option>
+                                    <option value="soft">Soft Diet - Easy to chew and digest</option>
+                                    <option value="liquid">Liquid Diet - Clear or full liquids only</option>
+                                    <option value="low-sodium">Low Sodium - Reduced salt intake</option>
+                                    <option value="low-fat">Low Fat - Reduced fat content</option>
+                                    <option value="high-protein">High Protein - Enhanced protein intake</option>
+                                    <option value="gluten-free">Gluten-Free - No gluten containing foods</option>
+                                    <option value="pureed">Pureed Diet - Blended consistency</option>
+                                    <option value="npo">NPO - Nothing by mouth</option>
+                                    <option value="therapeutic">Therapeutic - Specialized medical diet</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Special Instructions -->
+                            <div class="mb-4">
+                                <label for="specialInstructions" class="form-label">
+                                    Special Instructions
+                                </label>
+                                <textarea class="form-control" id="specialInstructions" rows="3" 
+                                         placeholder="Enter any special dietary requirements, allergies, or medical considerations..."></textarea>
+                            </div>
+                            
+                            <!-- Save Button -->
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-save">
+                                    Save Diet Plan
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="hospital-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-title">Gampaha General Hospital</div>
+                <div class="footer-info">
+                    Healthcare Management System | Diet Management Module<br>
+                    <small>© 2025 Gampaha General Hospital. All rights reserved.</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('dietForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const dietName = document.getElementById('dietName').value;
+            const dietDescription = document.getElementById('dietDescription').value;
+            const specialInstructions = document.getElementById('specialInstructions').value;
+            
+            if (dietName && dietDescription) {
+                // Create summary message
+                let summary = 'Diet plan saved successfully!\n\n';
+                summary += 'Diet Name: ' + dietName + '\n';
+                summary += 'Description: ' + dietDescription + '\n';
+                if (specialInstructions) summary += 'Special Instructions: ' + specialInstructions + '\n';
+                
+                alert(summary);
+                
+                // Here you would typically send the data to your hospital's backend system
+                console.log('Diet plan data:', {
+                    dietName,
+                    dietDescription,
+                    specialInstructions
+                });
+                
+                // Optional: Reset form after successful save
+                // this.reset();
+            }
+        });
+    </script>
+</body>
+</html>
